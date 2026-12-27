@@ -1,4 +1,4 @@
-# Spoolpress for Android · Test build 0.4.1
+# Spoolpress for Android · Test build 0.4.2
 
 Offline Android 8+ app with native NFC-A and a bundled catalog interface. No server, account or external NFC writer is needed. The web edition is separate. The Android catalog is a snapshot with 174 Inland variants. It uses the Open Filament Database under the included MIT license.
 https://openfilamentdatabase.org/ • https://github.com/Savion/elegoo-rfid-editor • https://github.com/DnG-Crafts/ELG-RFID
@@ -13,7 +13,7 @@ Only pages 16–24 are written. Nothing changes the tag's URL, password, manufac
 
 ## Development
 
-Open this directory in Android Studio with Gradle 8.9, JDK 17 and SDK 35. Run gradle :app:assembleDebug with installed Gradle. The application ID is com.r0men.spoolpress for both debug and release builds. The provided APK was built directly with ECJ 3.39, SDK platform 35, Android Build Tools 35.0.0 (AAPT2, D8, zipalign and apksigner) and a temporary test key. Studio uses studio.xml, equivalent to AndroidManifest.xml without the package attribute. The test signing key is excluded. Version 0.4.1 installs separately from 0.4. Backups stay with the original app. A build with a different signer cannot update that APK in place. Restore any needed backups before uninstalling.
+Open this directory in Android Studio with Gradle 8.9, JDK 17 and SDK 35. Run gradle :app:assembleDebug with installed Gradle. The application ID is com.r0men.spoolpress for both debug and release builds. The provided APK was built directly with ECJ 3.39, SDK platform 35, Android Build Tools 35.0.0 (AAPT2, D8, zipalign and apksigner) and a temporary test key. Studio uses studio.xml, equivalent to AndroidManifest.xml without the package attribute. The test signing key is excluded. Version 0.4.2 installs separately from 0.4. Backups stay with the original app. A build with a different signer cannot update that APK in place. Restore any needed backups before uninstalling.
 
 Simulated transport tests from this directory with JDK and Node installed
 
@@ -24,3 +24,6 @@ Simulated round trips substitute sample values for missing temperatures only in 
 
 ## Version 0.4
 Dark navy catalog and Android dialogs. GET_VERSION selects the chip and protection page (40, 130 or 226 decimal). The app declines locked, restricted, password-configured and unrecognized chips. A lock warning alone cannot determine what an NFC sticker was previously used for. Use blank stickers. The web app remains separate.
+
+## 0.4.2
+Read tag and Help stay in the bottom bar. Clear filters follows the color list. Android system bars, keyboard and cutouts are handled outside the WebView. This build updates 0.4.1 in place.

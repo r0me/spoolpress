@@ -18,10 +18,22 @@ public class Main extends Activity {
   super.onCreate(b);
   adapter=NfcAdapter.getDefaultAdapter(this);
   web=new WebView(this);web.setBackgroundColor(0xff071426);
-  web.setOnApplyWindowInsetsListener((v,i)->{
-   v.setPadding(i.getSystemWindowInsetLeft(),i.getSystemWindowInsetTop(),i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());return i;
+  // Apply insets to the container so even fixed WebView elements stay in bounds.
+  android.widget.FrameLayout frame=new android.widget.FrameLayout(this);
+  frame.setBackgroundColor(0xff071426);
+  frame.addView(web,new android.widget.FrameLayout.LayoutParams(-1,-1));
+  frame.setOnApplyWindowInsetsListener((v,i)->{
+   if(Build.VERSION.SDK_INT>=30){
+    android.graphics.Insets edges=i.getInsets(android.view.WindowInsets.Type.systemBars()
+     |android.view.WindowInsets.Type.displayCutout()|android.view.WindowInsets.Type.ime());
+    v.setPadding(edges.left,edges.top,edges.right,edges.bottom);
+    return android.view.WindowInsets.CONSUMED;
+   }
+   v.setPadding(i.getSystemWindowInsetLeft(),i.getSystemWindowInsetTop(),i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());
+   return i.consumeSystemWindowInsets();
   });
-  setContentView(web);
+  setContentView(frame);
+  frame.requestApplyInsets();
   WebSettings settings=web.getSettings();
   settings.setAllowFileAccess(false);settings.setAllowContentAccess(false);settings.setBlockNetworkLoads(true);
   settings.setJavaScriptEnabled(true);
@@ -39,7 +51,7 @@ public class Main extends Activity {
    byte[] p=Card.bytes(hex);
    runOnUiThread(()->start(mode,p,label));
   }
-  @JavascriptInterface public void help(){runOnUiThread(()->message("Spoolpress · Android 0.4.1",
+  @JavascriptInterface public void help(){runOnUiThread(()->message("Spoolpress · Android 0.4.2",
    "Enable NFC, unlock your phone and hold one NTAG213, 215 or 216 against its NFC antenna. Remove other cards.\n\nRead tag shows the CANVAS fields and raw spool pages. Select a color and check the nozzle range and net weight against the label. Write tag scans first, asks for confirmation, then requires a second tap of the same sticker. Keep it still until verified.\n\nVerify compares the selected profile without checking the date. Restore backup returns the last saved filament area for this tag. Backups are local and removed if you clear storage or uninstall.\n\nCheck the printer’s material and color before confirming the CANVAS slot. This experimental format may show ELEGOO or a generic material. Multicolor uses one RGB value.\n\nCatalog from Open Filament Database. Layout based on community observations from Savion and DnG-Crafts.\n\n"+license()));}
  }
  private String license(){
