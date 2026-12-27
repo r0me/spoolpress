@@ -1,0 +1,15 @@
+<resources>
+<style name="BlueApp" parent="@android:style/Theme.Material.NoActionBar">
+ <item name="android:windowBackground">#071426</item>
+ <item name="android:statusBarColor">#071426</item>
+ <item name="android:navigationBarColor">#071426</item>
+ <item name="android:colorAccent">#68C7FF</item>
+</style>
+<style name="BlueDialog" parent="@android:style/Theme.Material.Dialog.Alert">
+ <item name="android:windowBackground">@drawable/panel</item>
+ <item name="android:colorAccent">#76D3FF</item>
+ <item name="android:textColorPrimary">#F0F7FF</item>
+ <item name="android:textColorSecondary">#C0D8EF</item>
+ <item name="android:colorBackground">#112946</item>
+</style>
+</resources>

@@ -36,17 +36,32 @@ final class Card {
   byte[] data=r.send(new byte[]{0x30,(byte)page});
   require(data!=null&&data.length==16,"Incomplete read. Hold the sticker still.");return data;
  }
- static void identify(Radio r)throws IOException{
+ enum Chip {
+  NTAG213(15,40),NTAG215(17,130),NTAG216(19,226);
+  final int size,lock;
+  Chip(int size,int lock){this.size=size;this.lock=lock;}
+ }
+ static Chip identify(Radio r)throws IOException{
   byte[] id=r.send(new byte[]{0x60});
-  require(id!=null&&hex(id).equals("0004040201000F03"),"Unsupported tag. Use a standard NTAG213.");
+  if(id!=null&&id.length==8&&hex(id).matches("000404020100..03"))
+   for(Chip c:Chip.values())if(id[6]==c.size)return c;
+  throw new IOException("Unsupported chip. Use a standard NTAG213, NTAG215 or NTAG216.");
+ }
+ static String protection(Radio r,Chip chip)throws IOException{
+  byte[] sys=read(r,0);
+  if(sys[10]!=0||sys[11]!=0||(sys[15]&15)!=0)return "Locked or restricted. Previously programmed amiibo stickers are usually locked. Use a fresh sticker.";
+  byte[] cfg=read(r,chip.lock);
+  if(cfg[0]!=0||cfg[1]!=0||cfg[2]!=0)return "Dynamic lock bits set. Use a fresh sticker.";
+  if((cfg[7]&255)!=255||(cfg[8]&64)!=0)return "Password or configuration protection detected. Use a fresh sticker.";
+  return null;
  }
  static byte[] profile(Radio r)throws IOException{
   byte[] p=new byte[36];for(int i=0;i<3;i++)System.arraycopy(read(r,16+i*4),0,p,i*16,i==2?4:16);return p;
  }
  static boolean same(byte[] x,byte[] y){return Arrays.equals(Arrays.copyOf(x,32),Arrays.copyOf(y,32));}
- static void writable(Radio r,byte[] old,boolean recovering)throws IOException{
-  byte[] sys=read(r,0),cfg=read(r,40);
-  require(sys[10]==0&&sys[11]==0&&sys[15]==0&&cfg[0]==0&&cfg[1]==0&&cfg[2]==0&&(cfg[7]&255)==255,"Locked or protected tag. Use an unlocked NTAG213.");
+ static void writable(Radio r,Chip chip,byte[] old,boolean recovering)throws IOException{
+  String problem=protection(r,chip);
+  require(problem==null,problem);
   String prev=hex(old);
   require(recovering||prev.matches("0+")||prev.startsWith("36EEEEEEEE"),"Unrecognized data in filament pages. Use a blank sticker.");
   // A long NDEF message could otherwise be overwritten. Only allow empty or short terminated TLVs.
