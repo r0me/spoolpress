@@ -1,0 +1,23 @@
+# Spoolpress for Android · Test build 0.3
+
+Offline Android 8+ app with native NFC-A and a bundled catalog interface. No server, account or external NFC writer is needed. The web edition is separate. The Android catalog is a snapshot with 174 Inland variants. It uses the Open Filament Database under the included MIT license.
+https://openfilamentdatabase.org/ • https://github.com/Savion/elegoo-rfid-editor • https://github.com/DnG-Crafts/ELG-RFID
+
+## First test
+
+Enable NFC, unlock the phone, open Spoolpress and start with Read tag on one spare NTAG213 sticker. Try this on a blank, expendable sticker first. Keep other tags away. The scanner only listens when you start an operation in the app. It reads the nine CANVAS pages even when there is no URL. It does not change the web edition's saved links.
+
+Pick the correct color and line. Check the displayed CANVAS mapping, temperatures, 1.75 mm diameter and net weight. PLA Basic and Matte require label temperatures. Select Write tag, scan, lift the phone, review the existing pages and proposed data, confirm and tap the same sticker again. Hold still until verification completes. Use Verify tag to compare the selected profile later. It ignores the encoding month field. For the printer, hold the sticker against the CANVAS recognition area, check the detected material and color and select the correct slot. Keep your calibrated slicer profile. The format uses the ELEGOO brand field and a single RGB color. The encoding month is used as a placeholder for the production month.
+
+Only pages 16–24 are written. Nothing changes the tag's URL, password, manufacturer, lock bits or configuration. Unknown data, nonstandard versions or protection flags can cause rejection. Avoid valuable tags. A transfer can fail halfway. Restore backup uses the most recent pre-write copy for that UID on this phone and overwrites only those nine pages after confirmation. Restore before another write if something goes wrong. Clearing app data or uninstalling deletes backups. No hardware testing has been performed.
+
+## Development
+
+Open this directory in Android Studio with Gradle 8.9, JDK 17 and SDK 35. Run gradle :app:assembleDebug with installed Gradle. The debug variant uses a separate .dev package. The provided APK was built directly with ECJ 3.39, SDK platform 35, Android Build Tools 35.0.0 (AAPT2, D8, zipalign and apksigner) and a temporary test key. Studio uses studio.xml, equivalent to AndroidManifest.xml without the package attribute. The test signing key is excluded. A build with a different signer cannot update that APK in place. Restore any needed backups before uninstalling.
+
+Simulated transport tests from this directory with JDK and Node installed
+
+    javac -d test-out app/src/main/java/app/spoolpress/Card.java tests/TagTest.java
+    node tests/profiles.js | java -cp test-out app.spoolpress.TagTest
+
+Simulated round trips substitute sample values for missing temperatures only in the tests. They do not establish real printer or phone compatibility.
