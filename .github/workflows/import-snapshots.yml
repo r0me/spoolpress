@@ -1,0 +1,26 @@
+name: Label imported Spoolpress snapshots
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-snapshots.yml']
+permissions:
+  contents: write
+jobs:
+  label:
+    if: github.repository == 'r0me/spoolpress' && github.event.before == '5c4fe5aeb20ec6f9ae9ed563b5afca298531e5e3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Create the eight imported tags without replacing existing refs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api --silent -X POST repos/r0me/spoolpress/git/refs -f ref=refs/tags/web-catalog -f sha=c0f737dc89036b35c7d5b20ed502eb5d5abac3d9
+          gh api --silent -X POST repos/r0me/spoolpress/git/refs -f ref=refs/tags/web-scanning -f sha=5ca574b1da787c65ac0f9889de15b9f1aa01c76b
+          gh api --silent -X POST repos/r0me/spoolpress/git/refs -f ref=refs/tags/web-tools -f sha=c3101c617ad9e27e7e0e21acb049c3bb837390ca
+          gh api --silent -X POST repos/r0me/spoolpress/git/refs -f ref=refs/tags/web-toolbar -f sha=b77a9bc8d886fcc0ca09ff2b7a21fadce5abf3a8
+          gh api --silent -X POST repos/r0me/spoolpress/git/refs -f ref=refs/tags/android-v0.3 -f sha=258d3f8aa8cbc3568530ae81fd338237055e16b8
+          gh api --silent -X POST repos/r0me/spoolpress/git/refs -f ref=refs/tags/android-v0.4 -f sha=5ee2ca1d8914659705b739ea66fd247419b8de41
+          gh api --silent -X POST repos/r0me/spoolpress/git/refs -f ref=refs/tags/android-v0.4.1 -f sha=5ead647bc6a3c115c91d8f459b78c427ff5c09ff
+          gh api --silent -X POST repos/r0me/spoolpress/git/refs -f ref=refs/tags/android-v0.4.2 -f sha=82e917475664c8f5ede666ea85d0bf7b926d1754
