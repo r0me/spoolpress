@@ -12,13 +12,13 @@
 #scan #forget{margin:12px auto}
 @media(max-width:430px){.brand{font-size:18px;gap:4px}.brand svg{width:26px}#read{padding:10px}nav .row{gap:5px}}
 @media(max-width:355px){#read svg{display:none}}
-</style>
-<header><nav><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3.6"><circle cx="17" cy="18" r="14"/><circle cx="17" cy="18" r="8"/><circle cx="17" cy="18" r="2"/><path d="M17 32H35"/></svg>Spoolpress</div><div class="row"><button id="read" class="primary"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 8q4 4 0 8M10 5q6 7 0 14M15 2q9 10 0 20"/></svg>Scan NFC</button><button onclick="guide.showModal()" aria-label="How to write a tag">Help</button></div></nav></header>
+</style><link rel="stylesheet" href="tools.css">
+<header><nav><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3.6"><circle cx="17" cy="18" r="14"/><circle cx="17" cy="18" r="8"/><circle cx="17" cy="18" r="2"/><path d="M17 32H35"/></svg>Spoolpress</div><div class="row"><button id="read" class="primary"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 8q4 4 0 8M10 5q6 7 0 14M15 2q9 10 0 20"/></svg>NFC tools</button><button onclick="guide.showModal()" aria-label="How to write a tag">Help</button></div></nav></header>
 <main><section><div class="row between"><h1>Inland filaments</h1><button id="sync" aria-label="Refresh catalog" title="Refresh from Open Filament Database"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10a8 8 0 1 0 0 5M20 3v7h-7"/></svg></button></div>
 <p class="muted" id="status">Open Filament Database · Saved snapshot</p>
 <div class="row filters"><div class="search"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="q" type="search" placeholder="Search colors or HEX" aria-label="Search colors or HEX"></div><select id="line" aria-label="Filament line"></select></div>
 <div class="row between"><small id="count"></small><button id="reset">Clear filters</button></div><div id="cards"></div><button id="picked" onclick="panel.scrollIntoView({behavior:'smooth'})"></button></section>
-<aside id="panel"><div class="row between"><h2>Tag preview</h2><span class="pill">NTAG213</span></div>
+<aside id="panel"><div class="row between"><h2>Tag preview</h2><span class="pill">CANVAS</span></div>
 <div class="stage"><svg viewBox="0 0 360 210" role="img" aria-label="Selected filament spool">
 <defs><linearGradient id="rim" x2="0.3" y2="1"><stop stop-color="#525262"/><stop offset=".48" stop-color="#272731"/><stop offset="1" stop-color="#101016"/></linearGradient><linearGradient id="shine" x2="0" y2="1"><stop stop-opacity=".42"/><stop offset=".23" stop-color="white" stop-opacity=".32"/><stop offset=".4" stop-opacity="0"/><stop offset=".82" stop-opacity=".32"/><stop offset="1" stop-opacity=".66"/></linearGradient><pattern id="wire" width="3" height="150" patternUnits="userSpaceOnUse"><ellipse cx="-54" cy="75" rx="55" ry="73" stroke="#0003" fill="none" stroke-width=".8"/></pattern><filter id="blur"><feGaussianBlur stdDeviation="5"/></filter></defs>
 <ellipse cx="184" cy="187" rx="102" ry="8" fill="#191531" opacity=".19" filter="url(#blur)"/>
@@ -27,13 +27,49 @@
 <ellipse cx="142" cy="105" rx="64" ry="86" fill="#0e0e15"/><g transform="translate(135 105) scale(.75 1)"><circle r="86" fill="url(#rim)"/><circle r="80" stroke="#666675" fill="none"/><circle r="67" fill="#f0f0f6"/><circle r="61" fill="none" stroke="#b9b9c3" stroke-dasharray="1 4"/><circle r="33" fill="#33333e"/><circle r="26" fill="#0a0a11"/><path d="M10 -24A26 26 0 0 0 10 24Q-7 0 10 -24" fill="#888896"/><g text-anchor="middle" font-family="Arial" fill="#242430" font-weight="bold"><text y="-41" font-size="17" letter-spacing="2">INLAND</text><text id="spool" y="52" font-size="15"></text></g></g></g></svg></div>
 <h2 id="name"></h2><p id="desc" class="muted"></p>
 <form id="form"><div class="row fields"><label>Min °C<input id="low" type="number" required min="150" max="350"></label><label>Max °C<input id="high" type="number" required min="150" max="350"></label><label>Weight (g)<input id="grams" type="number" required min="1" max="10000" value="1000"></label></div><p id="msg" role="alert" class="muted"></p>
-<button class="primary"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 8q4 4 0 8M10 5q6 7 0 14M15 2q9 10 0 20"/></svg>Generate NFC commands</button></form>
+<button class="primary"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 8q4 4 0 8M10 5q6 7 0 14M15 2q9 10 0 20"/></svg>Generate CANVAS commands</button></form><button type="button" id="openWrite">Write a phone-readable label</button>
 <p id="map" class="muted"></p><p class="muted info">Check nozzle temperatures and weight against your spool. The printer may show ELEGOO as the brand.</p></aside></main>
 <footer class="row between"><span>Data from <a href="https://openfilamentdatabase.org/" target="_blank">Open Filament Database</a> · <a href="license.txt" target="_blank">MIT license</a></span><a href="https://github.com/Savion/elegoo-rfid-editor" target="_blank">Community tag format</a></footer>
-<dialog id="guide"><div class="row between"><h2>Writing a CANVAS tag</h2><button onclick="guide.close()">Close</button></div><ol><li>Pick your Inland filament line and color. Confirm the nozzle range and net filament weight from the label.</li><li>Generate and copy the commands. On an NFC phone open <b>NFC Tools → Other → Advanced NFC commands</b>.</li><li>Paste the commands and scan one blank, writable NTAG213. This replaces data on pages 16–24.</li><li>Hold the sticker against the CANVAS reader until it beeps. Select the slot and verify material and color before confirming.</li></ol><p class="muted">Experimental format for the Centauri Carbon 2. This site generates commands only. Keep your calibrated slicer settings.</p></dialog>
-<dialog id="out"><div class="row between"><h2>NFC commands</h2><button onclick="out.close()">Close</button></div><p id="summary" class="info"></p><textarea aria-label="NFC Tools commands" rows="6" readonly id="code"></textarea><button id="copy" class="primary">Copy commands</button><p class="muted info">Experimental · Use a blank NTAG213. Paste into NFC Tools under Other → Advanced NFC commands. Verify the CANVAS reading before printing.</p><button style="margin-top:12px" onclick="out.close();guide.showModal()">View instructions</button></dialog>
-<dialog id="scan" aria-labelledby="scanTitle"><div class="row between"><h2 id="scanTitle">Scan NFC</h2><button id="dismiss">Close</button></div>
-<p role="status" id="notice"></p><pre id="details" hidden></pre>
-<p class="info muted">Chrome reads standard NFC records and tag IDs. CANVAS settings are outside this area. Linking saves a profile in this browser only and leaves the sticker unchanged.</p>
-<button class="primary" id="recall" hidden></button><button id="linkTag" class="primary" hidden></button><button id="forget" hidden>Forget link</button><button id="retry" hidden>Scan again</button></dialog>
-<script src="catalog.js"></script><script src="app.js"></script><script src="nfc.js"></script></html>
+<dialog id="guide"><div class="row between"><h2>Writing a CANVAS tag</h2><button onclick="guide.close()">Close</button></div><ol><li>Pick your Inland filament line and color. Confirm the nozzle range and net filament weight from the label.</li><li>Generate and copy the commands. On an NFC phone open <b>NFC Tools → Other → Advanced NFC commands</b>.</li><li>Paste the commands and scan one blank, writable NTAG213, 215 or 216. This replaces data on pages 16–24.</li><li>Hold the sticker against the CANVAS reader until it beeps. Select the slot and verify material and color before confirming.</li></ol><p class="muted">Experimental format for the Centauri Carbon 2. Chrome cannot access CANVAS memory. Use the native app or NFC Tools to write printer tags. Keep your calibrated slicer settings.</p></dialog>
+<dialog id="out"><div class="row between"><h2>NFC commands</h2><button onclick="out.close()">Close</button></div><p id="summary" class="info"></p><textarea aria-label="NFC Tools commands" rows="6" readonly id="code"></textarea><button id="copy" class="primary">Copy commands</button><p class="muted info">Experimental · Use a blank NTAG213, 215 or 216. Paste into NFC Tools under Other → Advanced NFC commands. Verify the CANVAS reading before printing.</p><button style="margin-top:12px" onclick="out.close();guide.showModal()">View instructions</button></dialog>
+<dialog id="scan" aria-labelledby="scanTitle">
+<div class="row between"><h2 id="scanTitle">NFC tools</h2><button id="dismiss">Close</button></div>
+<div id="tabs" class="row"><button id="readTab">Read</button><button id="writeTab">Write</button><button id="lockTab">Lock</button></div>
+<p id="support" class="muted"></p>
+<p id="warning">Use separate stickers for phone labels. Chrome cannot see raw CANVAS data and may overwrite it, even if a sticker looks blank.</p>
+<div id="readPane">
+<button class="primary" id="scanBtn">Scan one tag</button>
+<label class="choice"><input type="checkbox" id="continuous">Keep scanning until stopped</label>
+<div id="readout" hidden>
+<strong id="serial"></strong><pre id="readData"></pre>
+<div class="actions"><button id="saveRead">Save JSON</button><button id="clone">Use in writer</button></div>
+<button class="primary" id="loadProfile" hidden></button>
+<p class="muted" id="linkInfo"></p>
+<button id="recall" hidden></button><button id="linkTag" hidden></button><button id="forget" hidden>Forget link</button>
+</div>
+</div>
+<div id="writePane" hidden>
+<label>Record type<select id="kind"><option value="profile">Spoolpress label</option><option value="text">Text</option><option value="url">Web address</option><option value="absolute-url">Absolute URL</option><option value="smart-poster">Smart poster</option><option value="mime">MIME data</option><option value="external">External type</option><option value="unknown">Binary data</option><option value="empty">Empty record</option></select></label>
+<div class="info" id="pickedSpool"></div>
+<label id="typeWrap"><span id="typeName">MIME type</span><input id="recordName" maxlength="120"></label>
+<label id="valueWrap"><span id="valueName">Contents</span><textarea id="recordValue" rows="2" maxlength="32768"></textarea></label>
+<label id="hexWrap" class="choice"><input id="isHex" type="checkbox">Interpret as hexadecimal bytes</label>
+<button id="add">Add record</button>
+<div class="row between"><b id="queueCount"></b><button id="clearQueue">Clear list</button></div>
+<div id="queue"></div>
+<div class="actions"><button id="saveDraft">Save JSON</button><button id="importBtn">Import JSON</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+<details id="advanced"><summary>Advanced JSON editor</summary><p class="muted">Edit the records array. Binary records use hex. Smart posters use nested records. Applying replaces the list.</p><textarea rows="5" id="editor" aria-label="Records JSON" spellcheck="false"></textarea><button id="apply">Apply JSON</button></details>
+<label class="choice"><input type="checkbox" id="overwrite">Allow replacing an existing NDEF message</label>
+<button class="primary" id="writeBtn">Write NDEF message</button>
+<button id="verify">Verify against list</button>
+</div>
+<div id="lockPane" hidden>
+<h3>Make a tag read-only</h3>
+<p>Permanent on supported tags. You will lose the ability to edit or reuse the tag. Chrome applies this to the next compatible sticker in range. Remove all other tags and verify your data first.</p>
+<label>Type LOCK to enable this action<input id="lockText" autocomplete="off" autocapitalize="characters"></label>
+<button id="lockBtn" disabled>Review permanent lock</button>
+</div>
+<div id="live"><p role="status" id="notice"></p><button id="cancelOp" hidden>Stop NFC</button></div>
+</dialog>
+<dialog id="confirmTag"><h2 id="confirmTitle"></h2><p id="confirmMessage"></p><div class="row"><button id="backBtn">Cancel</button><button class="primary" id="proceed">Continue</button></div></dialog>
+<script src="catalog.js"></script><script src="app.js"></script><script src="ndef.js"></script><script src="nfc.js"></script></html>

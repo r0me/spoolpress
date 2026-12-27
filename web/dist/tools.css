@@ -1,0 +1,46 @@
+:root{color-scheme:dark}
+body{--v:#77ceff;background:#071426;color:#f1f7ff}
+header{background:#0c2039;border-color:#233e5d}
+section,aside,dialog{background:#0e223d;border-color:#274565;box-shadow:0 8px 28px #020a1855}
+button,select,input,.search,.tile{background-color:#102b4b;color:#eff7ff;border-color:#335478}
+select{background-image:url("data:image/svg+xml,%3Csvg width='16' height='16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23a6dfff' stroke-width='2'/%3E%3C/svg%3E")}
+.search input{background:transparent;color:#f5faff}
+.muted,small,footer,input::placeholder{color:#b2cbe4}
+.pill,.info,#picked{background:#14375d;color:#a0ddff}
+#reset{background:transparent;color:#85d6ff}
+.tile[aria-pressed=true]{background:#164574;color:#fff}
+.tile[aria-pressed=true]:after{background:#81d8ff;color:#071426}
+.stage{background:radial-gradient(#315274 1px,transparent 1px) 0 0/15px 15px,radial-gradient(ellipse,#275482,#0b1c34)}
+.primary{background:#1971de;color:white}
+.primary:hover,.primary:active{background:#135ebd;color:#fff}
+#msg{color:#ffb998}
+.swatch{box-shadow:inset 0 0 0 1px #ffffff38}
+#cards{scrollbar-color:#386087 #0b1d33}
+@media(max-width:420px){.row.between h2{font-size:19px}.pill{font-size:12px}.tile b{font-size:12px}.tile small{font-size:11px}}
+a{color:#88d6ff}#openWrite,#verify{margin-top:10px;width:100%}
+dialog{background:#0e223d;border-color:#335478;color:#f0f7ff;max-height:90vh;max-height:90dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#020918be}
+dialog button{color:#e1f1ff}dialog textarea{background:#06182a;color:#def2ff;border-color:#335478;margin:6px 0}
+[hidden]{display:none!important}
+#scan{width:min(95%,560px);padding:20px}#scan p{margin:10px 0}#tabs{margin-top:16px}#tabs button{flex:1}#tabs [aria-pressed=true]{background:#1971de;border-color:#459dff;color:white}
+#scan #warning,#confirmMessage{color:#ffdda3;background:#382d22;padding:12px;border-radius:10px;font-size:14px;line-height:1.45}
+#confirmMessage{margin:18px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#scan label{display:block;margin-top:12px}#scan select{display:block;width:100%;margin-top:6px}#scan .choice{display:flex;gap:10px;align-items:center;font-weight:400}
+.choice input{width:19px;height:19px;margin:0;accent-color:#58afff}
+#scan pre{background:#08192d;padding:12px;border-radius:8px;font:14px/1.5 monospace}
+#scan button:disabled{opacity:.53;cursor:default}
+#scan #add,#scan #apply,#scan #lockBtn,#scan #linkTag,#scan #recall,#scan #forget{width:100%;margin:12px 0}
+#scan #add{color:#96ddff;border-color:#4285bd}
+#queue>div{display:flex;align-items:center;gap:6px;margin:8px 0;background:#08192d;border-radius:10px;padding:9px;font-size:14px}
+#queue span{flex:1;overflow-wrap:anywhere;white-space:pre-wrap;max-height:112px;overflow:auto}
+#queue button{padding:8px}
+#scan #clearQueue{padding:7px;font-size:13px}
+#live{position:sticky;bottom:-20px;background:#0e223d;z-index:2}#notice:not(:empty){padding:10px 0;font-size:15px;color:#88d6ff}#live:has(#notice:not(:empty)){padding:2px 0 12px}
+#scan .actions{display:flex;gap:10px;margin:12px 0}
+.actions button{flex:1}
+#scan details{font-size:14px;padding:10px 0;border-top:1px solid #335478}
+summary{cursor:pointer;color:#88d6ff}
+#cancelOp,#lockBtn,#proceed.danger{background:#88353a;color:white;width:100%}
+#pickedSpool{font-size:15px;line-height:1.5}
+#readout{margin-top:18px}
+@media(max-width:440px){#scan{padding:14px}#live{bottom:-14px}#read{padding:10px 8px}}
