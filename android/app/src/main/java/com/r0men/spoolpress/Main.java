@@ -1,4 +1,4 @@
-package app.spoolpress;
+package com.r0men.spoolpress;
 import android.app.*;
 import android.content.*;
 import android.os.*;
@@ -39,7 +39,7 @@ public class Main extends Activity {
    byte[] p=Card.bytes(hex);
    runOnUiThread(()->start(mode,p,label));
   }
-  @JavascriptInterface public void help(){runOnUiThread(()->message("Spoolpress · Android 0.4",
+  @JavascriptInterface public void help(){runOnUiThread(()->message("Spoolpress · Android 0.4.1",
    "Enable NFC, unlock your phone and hold one NTAG213, 215 or 216 against its NFC antenna. Remove other cards.\n\nRead tag shows the CANVAS fields and raw spool pages. Select a color and check the nozzle range and net weight against the label. Write tag scans first, asks for confirmation, then requires a second tap of the same sticker. Keep it still until verified.\n\nVerify compares the selected profile without checking the date. Restore backup returns the last saved filament area for this tag. Backups are local and removed if you clear storage or uninstall.\n\nCheck the printer’s material and color before confirming the CANVAS slot. This experimental format may show ELEGOO or a generic material. Multicolor uses one RGB value.\n\nCatalog from Open Filament Database. Layout based on community observations from Savion and DnG-Crafts.\n\n"+license()));}
  }
  private String license(){
