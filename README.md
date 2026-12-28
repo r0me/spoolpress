@@ -2,14 +2,18 @@
 
 An offline Android CANVAS tag writer and a browser companion for Inland filament and the Elegoo Centauri Carbon 2.
 
+**[Open the Spoolpress website](https://r0me.github.io/spoolpress/)**
+
+> **Web NFC is supported only in Google Chrome on Android.** Turn on NFC to read and write labels. On iPhone and iPad, you can still prepare and export labels.
+
 | Component | Start here |
 | --- | --- |
 | Android 0.4.2 | Open `android/` in Android Studio. The package is `com.r0men.spoolpress`. |
-| Web | Serve `web/dist/` over HTTPS for mobile Web NFC. The existing private Spoolpress site is hosted separately. |
+| Web | GitHub Pages serves the files in `web/dist/` over HTTPS. |
 | Shared specifications | [CANVAS memory layout and catalog](shared/CANVAS.md) |
 | Validation | [Tests](tests/check.sh) and [workflow](.github/workflows/build.yml) |
 
-The browser can generate CANVAS commands. Direct CANVAS page access requires the Android app. Browser labels use NDEF and should have their own stickers. The iOS browser supports preparation and export only.
+The browser can generate CANVAS commands. Direct CANVAS page access requires the Android app. Browser labels use NDEF and should have their own stickers.
 
 ## Development and Codex Cloud
 
