@@ -13,7 +13,7 @@ Only pages 16–24 are written. Nothing changes the tag's URL, password, manufac
 
 ## Development
 
-Open this directory in Android Studio with Gradle 9.9.4, JDK 21, SDK platform 37 and Build Tools 36.0.0. Run gradle :app:assembleDebug with installed Gradle. The application ID is com.r0men.spoolpress for both debug and release builds. The original imported APK was built directly with ECJ 3.39, SDK platform 35, Android Build Tools 35.0.0 (AAPT2, D8, zipalign and apksigner) and a temporary test key. Studio uses studio.xml, equivalent to AndroidManifest.xml without the package attribute. The test signing key is excluded. Version 0.4.2 installs separately from 0.4. Backups stay with the original app. A build with a different signer cannot update that APK in place. Restore any needed backups before uninstalling.
+Open this directory in Android Studio with Gradle 9.9.4, JDK 21, SDK platform 37.0 and Build Tools 36.0.0. Run gradle :app:assembleDebug with installed Gradle. The application ID is com.r0men.spoolpress for both debug and release builds. The original imported APK was built directly with ECJ 3.39, SDK platform 35, Android Build Tools 35.0.0 (AAPT2, D8, zipalign and apksigner) and a temporary test key. Studio uses studio.xml, equivalent to AndroidManifest.xml without the package attribute. The test signing key is excluded. Version 0.4.2 installs separately from 0.4. Backups stay with the original app. A build with a different signer cannot update that APK in place. Restore any needed backups before uninstalling.
 
 Simulated transport tests from this directory with JDK and Node installed
 
